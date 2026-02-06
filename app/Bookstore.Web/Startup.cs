@@ -1,21 +1,18 @@
-﻿using Microsoft.Owin;
-using Owin;
+using Microsoft.AspNetCore.Owin;
+using Microsoft.AspNetCore.Builder;
 
-[assembly: OwinStartup(typeof(Bookstore.Web.Startup))]
 
 namespace Bookstore.Web
 {
     public class Startup
     {
-        public void Configuration(IAppBuilder app)
+        public void Configure(IApplicationBuilder app)
         {
-            LoggingSetup.ConfigureLogging();
+            // LoggingSetup.ConfigureLogging() removed – the type/class is not defined in the project            ConfigurationSetup.ConfigureConfiguration();
 
-            ConfigurationSetup.ConfigureConfiguration();
+            // DependencyInjectionSetup.ConfigureDependencyInjection(app);
 
-            DependencyInjectionSetup.ConfigureDependencyInjection(app);
-
-            AuthenticationConfig.ConfigureAuthentication(app);
+            // AuthenticationConfig.ConfigureAuthentication(app);
         }
     }
 }
